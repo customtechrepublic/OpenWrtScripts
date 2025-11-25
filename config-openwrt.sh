@@ -10,7 +10,7 @@
 # All the sections are commented out. There are sections for:
 # 
 # - Update the root password
-# - Set up the eth0/WAN interface to connect to via PPPoE
+# - Set up the eth0/WAN interface to connect to via dhcp
 # - Update the software packages
 # - Set the time zone
 # - Enable SNMP for traffic monitoring and measurements
@@ -19,11 +19,11 @@
 #
 # ***** To run this script *****
 #
-# Flash the router with factory firmware. Then *telnet* in and execute these statements. 
+# Flash the router with factory firmware. Then *ssh* in and execute these statements. 
 # You should do this over a wired connection because some of these changes
 # can reset the wireless network.
 # 
-# telnet 192.168.1.1
+# ssh 192.168.1.1
 # cd /tmp
 # cat > config.sh 
 # [paste in the contents of this file, then hit ^D]
@@ -34,12 +34,12 @@
 # Update the root password. Supply new password for NEWPASSWD and
 # uncomment six lines.
 # 
-# echo 'Updating root password'
-# NEWPASSWD=your-new-root-password
-# passwd <<EOF
-# $NEWPASSWD
-# $NEWPASSWD
-# EOF
+ echo 'Updating root password'
+ NEWPASSWD=StarWars!
+ passwd <<EOF
+ $NEWPASSWD
+ $NEWPASSWD
+ EOF
 
 # === Set up the WAN (eth0) interface ==================
 # Default is DHCP, this sets it to PPPoE (typical for DSL/ADSL) 
@@ -63,13 +63,13 @@
 # Some of these are pre-installed, but there is no harm in
 # updating/installing them a second time.
 # echo 'Updating software packages'
-# opkg update                # retrieve updated packages
-# opkg install luci          # install the web GUI
-# opkg install snmpd fprobe  # install snmpd & fprobe
-# opkg install luci-app-sqm  # install the SQM modules to get fq_codel etc
-# opkg install ppp-mod-pppoe # install PPPoE module
-# opkg install avahi-daemon  # install the mDNS daemon
-# opkg install netperf		 # install the netperf module for speed testing
+opkg update                # retrieve updated packages
+opkg install luci          # install the web GUI
+opkg install snmpd fprobe  # install snmpd & fprobe
+opkg install luci-app-sqm  # install the SQM modules to get fq_codel etc
+opkg install luci-mod-admin-full # install all admin modules
+opkg install avahi-daemon  # install the mDNS daemon
+opkg install netperf		 # install the netperf module for speed testing
 
 # === Set the Time Zone ========================
 # Set the time zone to non-default (other than UTC)
